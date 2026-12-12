@@ -2,6 +2,8 @@ import { notFound } from "next/navigation";
 import { SiteShell } from "@/components/SiteShell";
 import { Locale, locales } from "@/lib/site-data";
 import type { Viewport } from "next";
+import "pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css";
+import "./site.css";
 
 export const viewport: Viewport = { width: "device-width", initialScale: 1, viewportFit: "cover" };
 

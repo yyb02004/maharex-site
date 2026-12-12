@@ -29,7 +29,7 @@ export default function EngineeringPage() {
     <>
       <section className="bg-graphite py-10 text-white sm:py-16 lg:py-20">
         <div className="container">
-          <p className="text-sm font-black uppercase tracking-[0.28em] text-signal">Quality Management</p>
+          <p className="section-tag">QUALITY MANAGEMENT</p>
           <h1 className="mt-4 max-w-4xl text-3xl font-black leading-tight md:text-5xl">품질관리 프로세스</h1>
           <p className="mt-5 max-w-3xl text-base leading-8 text-white/75 sm:text-lg">
             설계 검토부터 제작, 검사, 출하, 사후 개선까지 이어지는 품질관리 체계로 신뢰할 수 있는 산업 설비를 제작합니다.

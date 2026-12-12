@@ -40,10 +40,10 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
           <Link href="/ko/products" className="inline-flex min-h-11 items-center gap-1 text-sm font-bold text-steel"><ChevronLeft size={17} aria-hidden="true" />전체 제품</Link>
           <div className={isDryer ? "mt-4 grid items-start gap-8 lg:grid-cols-2 lg:gap-12" : "mt-4"}>
             <div>
-              <p className="text-xs font-black text-signal">{p.category}</p>
+              <p className="section-tag">{p.category}</p>
               <h1 className="mt-2 text-3xl font-black leading-tight sm:text-4xl lg:text-5xl">{p.name}</h1>
               <p className="mt-4 max-w-3xl text-base leading-7 text-steel sm:text-lg sm:leading-8">{p.summary}</p>
-              <Link href={contactHref} className="mt-6 inline-flex min-h-12 items-center gap-3 bg-signal px-5 py-3 text-sm font-black text-white hover:bg-graphite">{copy.ko.rfq}<ArrowRight size={18} aria-hidden="true" /></Link>
+              <Link href={contactHref} className="primary-link mt-6">{copy.ko.rfq}<ArrowRight size={18} aria-hidden="true" /></Link>
             </div>
             {isDryer && (
               <section aria-labelledby="dryer-selection" className="min-w-0">
@@ -68,6 +68,18 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
 
       <section className="container py-10 sm:py-14 lg:py-16" aria-label={`${p.name} 상세 정보`}>
         <div className="grid items-start gap-8 lg:grid-cols-2 lg:gap-12">
+          {slug === "mills" ? (
+            <div className="grid w-full max-w-[600px] grid-cols-[415fr_169fr] items-start gap-3 sm:gap-4">
+              <figure>
+                <Image src={productImages.jetMill} alt="제트밀과 집진·이송 설비" width={415} height={300} preload unoptimized className="h-auto w-full" />
+                <figcaption className="mt-3 text-sm font-bold text-steel">Jet Mill</figcaption>
+              </figure>
+              <figure>
+                <Image src={productImages.pinMill} alt="핀밀" width={3213} height={5712} sizes="(max-width: 639px) 29vw, 169px" className="h-auto w-full" />
+                <figcaption className="mt-3 text-sm font-bold text-steel">Pin Mill</figcaption>
+              </figure>
+            </div>
+          ) : (
           <div className="grid gap-4">
             {product.gallery.map((src, index) => (
               <figure key={src}>
@@ -78,6 +90,7 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
               </figure>
             ))}
           </div>
+          )}
           <div className="min-w-0">
             <p className="text-xs font-black text-cobalt">PRODUCT OVERVIEW</p>
             <h2 className="mt-2 text-2xl font-black">제품 개요</h2>

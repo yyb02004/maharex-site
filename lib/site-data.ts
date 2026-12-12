@@ -5,17 +5,15 @@ export const locales: Locale[] = ["ko"];
 export const nav = {
   ko: [
     ["회사소개", "/ko/about"],
-    ["제품", "/ko/products"],
+    ["제품소개", "/ko/products"],
     ["납품실적", "/ko/references"],
-    ["품질관리", "/ko/engineering"],
-    ["제작·견적 문의", "/ko/contact"]
+    ["품질관리", "/ko/engineering"]
   ],
   en: [
     ["About", "/en/about"],
     ["Products", "/en/products"],
     ["References", "/en/references"],
-    ["Quality", "/en/engineering"],
-    ["Contact / RFQ", "/en/contact"]
+    ["Quality", "/en/engineering"]
   ]
 } as const;
 
@@ -45,8 +43,7 @@ export const productImages = {
   rotaryDryer: "/equipment/rotary-dryer-new.jpg",
   filter: "/Nutsche Filter.jpg",
   pinMill: "/Pin Mill.jpg",
-  jetMill: "/Jet Mill.jpg",
-  mills: "/Jet Mill.jpg"
+  jetMill: "/equipment/jet-mill.jpg"
 } as const;
 
 export const aboutSections = {
@@ -251,7 +248,7 @@ export const products = [
   },
   {
     slug: "mills",
-    image: productImages.mills,
+    image: productImages.jetMill,
     gallery: [productImages.jetMill, productImages.pinMill],
     ko: {
       category: "Mill",
@@ -279,6 +276,13 @@ export const products = [
       engineering: ["Particle sizing", "Dispersion", "Post-drying milling", "Powder conveying", "Dust collection"]
     }
   }
+] as const;
+
+export const processes = [
+  { key: "reaction", name: "Reaction", label: "반응기", products: ["reactors"] },
+  { key: "drying", name: "Drying", label: "진공 건조기", products: ["tray-vacuum-dryers", "rotary-dryers"] },
+  { key: "filtration", name: "Filtration", label: "여과기", products: ["filters"] },
+  { key: "milling", name: "Milling", label: "분쇄기", products: ["mills"] }
 ] as const;
 
 export const references = {

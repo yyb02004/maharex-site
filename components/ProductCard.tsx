@@ -1,32 +1,31 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Locale, products } from "@/lib/site-data";
+import { ArrowUpRight } from "lucide-react";
+import type { Locale, products } from "@/lib/site-data";
 
 type Product = (typeof products)[number];
 
 export function ProductCard({ product, locale }: { product: Product; locale: Locale }) {
   const p = product[locale];
-
   return (
-    <Link
-      href={`/${locale}/products/${product.slug}`}
-      className="group flex h-full flex-col overflow-hidden border border-black/10 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-industrial"
-    >
-      <div className="relative aspect-[4/3] overflow-hidden bg-[#eef1f1]">
-        <Image
-          src={product.image}
-          alt={p.name}
-          fill
-          sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 33vw"
-          className="object-cover object-center transition duration-500 group-hover:scale-[1.03]"
-        />
+    <Link href={`/${locale}/products/${product.slug}`} className="group block">
+      <div className="relative grid aspect-[3/2] place-items-center overflow-hidden bg-[#e4e9eb]">
+        {product.slug === "mills" ? (
+          <Image src={product.image} alt="제트밀" width={415} height={300} unoptimized className="absolute h-full w-full object-scale-down" />
+        ) : (
+          <Image src={product.image} alt={product.slug === "rotary-dryers" ? "수평형 로터리 드라이어" : p.name} fill
+            sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 40vw"
+            className="object-cover transition-transform duration-500 motion-safe:group-hover:scale-[1.04]" />
+        )}
       </div>
-      <div className="flex flex-1 flex-col p-5 sm:p-6">
-        <p className="text-xs font-black uppercase text-cobalt">{p.category}</p>
-        <h3 className="mt-3 text-xl font-black sm:text-2xl">{p.name}</h3>
-        <p className="mt-3 flex-1 text-sm leading-7 text-steel">{p.summary}</p>
-        <span className="mt-6 inline-flex w-fit border-b-2 border-signal pb-1 text-sm font-black text-graphite">상세 보기</span>
+      <div className="mt-5 flex items-start justify-between gap-3">
+        <div>
+          <p className="text-sm font-medium text-steel">{p.category}</p>
+          <h3 className="mt-1 text-2xl font-bold group-hover:text-signal">{p.name}</h3>
+        </div>
+        <ArrowUpRight size={23} className="mt-1 shrink-0 group-hover:text-signal" aria-hidden />
       </div>
+      <p className="mt-3 text-[15px] leading-6 text-steel">{p.summary}</p>
     </Link>
   );
 }

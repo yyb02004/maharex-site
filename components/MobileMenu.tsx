@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { ChevronDown, Menu, Phone, X } from "lucide-react";
+import { ChevronDown, Download, Menu, Phone, X } from "lucide-react";
 import { Locale } from "@/lib/site-data";
 
 type MenuItem = readonly [string, string];
@@ -39,7 +39,7 @@ export function MobileMenu({ locale, aboutMenu, productMenu, qualityMenu }: {
   }, [open]);
 
   const groups = [
-    { title: "제품", items: [["전체 제품", `/${locale}/products`], ...productMenu.map(([label, slug]) => [label, `/${locale}/products/${slug}`])] },
+    { title: "제품소개", items: [["전체 제품", `/${locale}/products`], ...productMenu.map(([label, slug]) => [label, `/${locale}/products/${slug}`])] },
     { title: "회사소개", items: aboutMenu.map(([label, slug]) => [label, `/${locale}/about/${slug}`]) },
     { title: "품질관리", items: qualityMenu.map(([label, slug]) => [label, `/${locale}/engineering${slug ? `/${slug}` : ""}`]) }
   ];
@@ -67,6 +67,7 @@ export function MobileMenu({ locale, aboutMenu, productMenu, qualityMenu }: {
               </details>
             ))}
             <Link href={`/${locale}/references`} onClick={close} className="flex min-h-14 items-center border-b border-black/10 text-lg font-black">납품실적</Link>
+            <a href="/maharex-catalog.pdf" download className="flex min-h-14 items-center justify-between border-b border-black/10 text-lg font-bold">카탈로그<Download size={19} aria-hidden /></a>
             <Link href={`/${locale}/contact`} onClick={close} className="mt-6 flex min-h-14 items-center justify-center bg-signal px-4 py-3 font-black text-white">제작·견적 문의</Link>
             <a href="tel:0316735888" className="mt-2 flex min-h-12 items-center justify-center gap-2 text-sm font-bold text-steel"><Phone size={17} aria-hidden="true" />031-673-5888</a>
           </nav>
