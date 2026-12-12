@@ -78,7 +78,6 @@
 }
 @media (max-width: 360px) {
   .section { padding-inline: 24px; }
-  .title { font-size: 22px; }
   .photoGrid { gap: 14px 8px; }
 }
 @media (prefers-reduced-motion: reduce) { .summary > span, .primaryButton, .outlineButton, .moreButton { transition: none; } }

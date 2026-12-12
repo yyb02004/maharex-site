@@ -77,7 +77,7 @@
 .eyebrow { composes: eyebrow from "./stationery.module.css"; }
 .dialogHeader .eyebrow { gap: 11px; font-size: 12px; }
 .dialogHeader .eyebrow::before, .dialogHeader .eyebrow::after { width: 21px; }
-.dialogTitle { margin: 0; font: 400 clamp(18px, 5.5vw, 23px)/1.6 var(--love-serif); letter-spacing: .005em; }
+.dialogTitle { margin: 0; color: var(--letter-ink); font: 400 clamp(23px, 7.1vw, 31px)/1.28 var(--handwriting); letter-spacing: .01em; }
 .dialogTitle:focus, .receipt h3:focus { outline: none; }
 
 .closeButton {
@@ -250,7 +250,7 @@
 @media (max-height: 460px) {
   .dialog { --frame: 6px; max-height: calc(100dvh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom)); }
   .dialog .dialogHeader, .dialog[data-view="form"] .dialogHeader { padding: 17px 52px 12px; }
-  .dialogTitle { font-size: 17px; }
+  .dialogTitle { font-size: 22px; }
   .dialogHeader .eyebrow, .dialog:not([data-view="form"]) .dialogShell::after { display: none; }
   .form, .receipt { padding-block: 15px; }
 }

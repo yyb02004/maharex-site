@@ -33,14 +33,14 @@
   color: var(--ink);
 }
 
-.eyebrow {
+.announcement {
   align-self: end;
-  margin: 26px 0;
-  color: var(--gold);
-  font: 400 clamp(12px, 3.4vw, 15px)/1.4 var(--display);
-  letter-spacing: .23em;
-  padding-left: .23em;
-  text-transform: uppercase;
+  margin: 14px 0 18px;
+  color: var(--rose-ink);
+  font: 400 clamp(30px, 9vw, 42px)/1.15 var(--handwriting);
+  letter-spacing: .035em;
+  word-spacing: .08em;
+  white-space: nowrap;
 }
 
 .portrait {
@@ -91,16 +91,16 @@
 }
 
 .englishNames {
-  color: var(--ink);
-  font: italic 400 clamp(29px, 8.6vw, 46px)/1.16 var(--display);
-  letter-spacing: -.035em;
+  color: var(--letter-ink);
+  font: 400 clamp(29px, 9vw, 47px)/1.16 var(--signature);
+  letter-spacing: normal;
 }
 
 .englishNames span { white-space: nowrap; }
 .englishNames i {
   color: var(--gold);
-  font-size: .76em;
-  margin-inline: .08em;
+  font: italic .75em/1 var(--display);
+  margin-inline: .1em;
 }
 
 .floret {
@@ -112,12 +112,13 @@
 }
 
 .koreanNames {
+  color: var(--letter-ink);
   font: 400 clamp(21px, 5.8vw, 26px)/1.5 var(--love-serif);
   letter-spacing: .12em;
   padding-left: .12em;
 }
 
-.koreanNames > span:first-child {
+.koreanNames > span {
   font: italic .85em/1 var(--display);
   color: var(--gold);
   margin: 0 .2em;
@@ -186,7 +187,7 @@
 }
 
 @media (max-height: 730px) and (orientation: portrait) {
-  .eyebrow { margin-block: 21px; }
+  .announcement { margin-block: 10px 14px; }
   .musicControl { top: 8px; }
   .caption { padding-top: 26px; }
   .floret { margin-block: 6px; }
@@ -200,7 +201,7 @@
 }
 
 @media (max-width: 365px) {
-  .eyebrow { font-size: 11px; letter-spacing: .2em; }
+  .announcement { font-size: 30px; }
   .musicControl { right: 9px; }
 }
 
@@ -220,9 +221,9 @@
   .portrait::before { inset: -9px; }
   .blossom { width: 49%; max-width: none; left: -13%; bottom: -11%; }
   .musicControl { right: clamp(12px, 2vw, 28px); top: clamp(12px, 2vw, 28px); }
-  .eyebrow { grid-area: 1 / 2; margin: 0 0 clamp(18px, 3vw, 38px); font-size: clamp(11px, 1.45vw, 16px); }
+  .announcement { grid-area: 1 / 2; margin: 0 0 clamp(14px, 2.2vw, 28px); font-size: clamp(27px, 3.85vw, 44px); }
   .caption { grid-area: 2 / 2; padding: 0 6px; }
-  .englishNames { font-size: clamp(42px, 6.8vw, 80px); line-height: .98; }
+  .englishNames { font-size: clamp(40px, 6.6vw, 75px); line-height: 1.04; }
   .englishNames span { display: block; }
   .englishNames span:first-child { padding-right: .7em; }
   .englishNames span:last-child { padding-left: .65em; }
@@ -236,13 +237,13 @@
 
 @media (min-width: 600px) and (max-width: 780px) and (orientation: landscape) {
   .scene { padding-block: 47px; }
-  .eyebrow { margin-bottom: 14px; }
+  .announcement { margin-bottom: 14px; }
   .scrollLink { bottom: 4%; }
   .navigation a { padding-inline: 18px; }
 }
 
 @media (min-width: 600px) and (orientation: portrait) {
   .musicControl { top: 19px; right: 20px; }
-  .eyebrow { margin-block: 32px; }
+  .announcement { margin-block: 18px 22px; }
   .navigation a { padding-inline: 20px; }
 }

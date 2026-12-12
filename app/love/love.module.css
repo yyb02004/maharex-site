@@ -1,4 +1,16 @@
 @font-face {
+  font-family: "Spring Letter";
+  src: url("/love/fonts/SpringLetter-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Love Allura";
+  src: url("/love/fonts/Allura-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
   font-family: "Love Gowun Batang";
   src: url("/love/fonts/GowunBatang-Regular.woff2") format("woff2");
   font-style: normal;
@@ -30,6 +42,10 @@
   --sage: #edf1e9;
   --love-serif: "Love Gowun Batang", "AppleMyungjo", Batang, serif;
   --display: "Love Cormorant", "Times New Roman", serif;
+  --handwriting: "Spring Letter", var(--love-serif);
+  --signature: "Love Allura", var(--display);
+  --rose-ink: #855448;
+  --letter-ink: #57463c;
   --invitation-width: 480px;
   min-height: 100vh;
   background: #ecebe3;
@@ -57,7 +73,7 @@
 .section { padding: clamp(70px, 10vw, 95px) var(--content-inset, 32px); text-align: left; }
 .sectionHeading { composes: heading from "./stationery.module.css"; }
 .letter { text-align: center; padding-bottom: 56px; }
-.letterText { font: 400 clamp(15px, 4vw, 17px)/2.3 var(--love-serif); letter-spacing: .01em; color: var(--accent); }
+.letterText { font: 400 clamp(15px, 4.15vw, 17px)/2.25 var(--love-serif); letter-spacing: .01em; color: var(--letter-ink); }
 .letterText p + p { margin-top: 26px; }
 .family { display: table; width: max-content; max-width: 100%; margin: 39px auto 0; padding-top: 5px; font-family: var(--love-serif); letter-spacing: 0; }
 .family p { display: table-row; font-size: 14px; white-space: nowrap; }
@@ -178,7 +194,7 @@
   transform: translate(20%, -49%) rotate(180deg);
   pointer-events: none;
 }
-.closing > .closingScript { font: italic clamp(37px, 10vw, 56px)/1.2 var(--display); letter-spacing: -.025em; margin-bottom: 27px; color: var(--accent); }
+.closing > .closingScript { font: 400 clamp(33px, 10vw, 54px)/1.25 var(--signature); letter-spacing: normal; margin-bottom: 27px; color: var(--rose-ink); }
 .closing > p { font-family: var(--love-serif); font-size: 15px; line-height: 2.3; letter-spacing: .01em; color: var(--muted); }
 .closing > span { display: block; margin-top: 23px; font-family: var(--love-serif); font-size: 17px; letter-spacing: .12em; }
 .closing > span > i { font: italic 24px/1 var(--display); color: var(--gold); margin-inline: 7px; }

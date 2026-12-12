@@ -52,7 +52,7 @@ export default function LovePage() {
         <InvitationCover guestsEnabled={Boolean(storageOrigin)} />
 
         <section className={`${styles.section} ${styles.letter}`} id="invitation">
-          <SectionHeading eyebrow="A lifetime, together">저희, 결혼합니다</SectionHeading>
+          <SectionHeading eyebrow="A lifetime, together">초대의 글</SectionHeading>
           <div className={styles.letterText}>
             <p data-reveal>서로 다른 계절을 걷던 두 사람이<br />같은 봄을 맞이하려 합니다.<br />마주 앉아 웃던 작은 순간들이 모여<br />이제, 평생을 함께할 약속이 되었습니다.</p>
             <p data-reveal>꽃이 피기 시작하는 3월,<br />저희의 첫 봄날에 함께해 주세요.<br />반가운 얼굴로 마주할 그날을<br />설레는 마음으로 기다릴게요.</p>

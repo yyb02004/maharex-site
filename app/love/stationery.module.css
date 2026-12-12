@@ -25,9 +25,9 @@
 
 .heading h2, .title {
   margin: 0;
-  color: var(--ink);
+  color: var(--letter-ink);
   text-align: center;
-  font: 400 clamp(23px, 6.8vw, 31px)/1.5 var(--love-serif);
-  letter-spacing: .045em;
+  font: 400 clamp(30px, 8.8vw, 40px)/1.25 var(--handwriting);
+  letter-spacing: .025em;
   word-break: keep-all;
 }
