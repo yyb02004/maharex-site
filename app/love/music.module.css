@@ -3,7 +3,7 @@
   flex-shrink: 0;
   align-items: center;
   gap: 8px;
-  color: #5e6c59;
+  color: var(--accent);
 }
 
 .button {
@@ -13,10 +13,10 @@
   width: 44px;
   height: 44px;
   padding: 0;
-  border: 1px solid #d6dbd0;
+  border: 1px solid var(--line);
   border-radius: 50%;
-  background: #fdfcf9;
-  color: #5e6c59;
+  background: var(--paper);
+  color: var(--accent);
   cursor: pointer;
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
@@ -24,12 +24,12 @@
 }
 
 .button[aria-pressed="true"] {
-  border-color: #aeb9a6;
-  background: #f0f2ea;
+  border-color: var(--rule);
+  background: var(--sage);
 }
 
 .button:focus-visible {
-  outline: 2px solid #5e6c59;
+  outline: 2px solid var(--accent);
   outline-offset: 4px;
 }
 
@@ -63,7 +63,7 @@
 
 .message {
   max-width: 136px;
-  color: #5e6c59;
+  color: var(--accent);
   font-size: 10px;
   line-height: 1.6;
   letter-spacing: -0.02em;

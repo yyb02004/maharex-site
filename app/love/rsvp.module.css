@@ -1,56 +1,256 @@
-.section { padding: 76px var(--content-inset, 32px); background: #f4f1eb; color: #343e33; text-align: center; scroll-margin-top: 24px; }
-.eyebrow { margin: 0 0 15px; color: #7b806e; font: 10px/1.6 Arial, sans-serif; letter-spacing: 0.2em; }
-.title { margin: 0; font-family: var(--love-serif); font-size: 24px; font-weight: 400; line-height: 1.7; letter-spacing: .01em; }
-.intro { margin: 22px 0 33px; color: #73786b; font-family: var(--love-serif); font-size: 13px; line-height: 2.2; letter-spacing: .005em; word-break: keep-all; }
-.dialog { box-sizing: border-box; width: calc(100% - 32px); max-width: 440px; max-height: calc(100vh - 40px); max-height: calc(100dvh - 40px); margin: auto; padding: 0; border: 1px solid #e3dfd3; border-radius: 14px; background: #fdfbf6; color: #343e33; box-shadow: 0 20px 70px #27312433; text-align: left; }
-.dialog::backdrop { background: #20291f66; }
+.section {
+  padding: 80px var(--content-inset, 32px);
+  background: var(--sage);
+  color: var(--ink);
+  text-align: center;
+  scroll-margin-top: 24px;
+}
+
+.heading { composes: heading from "./stationery.module.css"; }
+.intro { margin: 22px 0 33px; color: var(--muted); font: 14px/2.2 var(--love-serif); letter-spacing: .005em; }
+
+.dialog {
+  --gutter: clamp(20px, 7.5vw, 36px);
+  --frame: 9px;
+  width: calc(100% - 32px - env(safe-area-inset-left) - env(safe-area-inset-right));
+  max-width: 428px;
+  max-height: calc(100vh - 40px);
+  max-height: calc(100dvh - 2 * max(20px, env(safe-area-inset-top), env(safe-area-inset-bottom)));
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 3px;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 24px 80px rgb(18 32 24 / 26%), 0 3px 14px rgb(18 32 24 / 10%);
+  text-align: center;
+}
+
+.dialog::backdrop {
+  background: rgb(22 37 30 / 49%);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+}
+
 .dialog[open] { display: flex; }
-.dialogShell { display: flex; flex-direction: column; width: 100%; min-width: 0; max-height: inherit; overflow: hidden; }
-.dialogHeader { display: flex; flex: 0 0 auto; align-items: flex-start; justify-content: space-between; gap: 8px; padding: 22px 16px 18px 24px; border-bottom: 1px solid #e6e3d9; }
-.dialogHeader .eyebrow { margin-bottom: 8px; font-size: 9px; }
-.dialogTitle { margin: 0; font-family: var(--love-serif); font-size: 21px; font-weight: 400; line-height: 1.7; word-break: keep-all; }
+
+.dialogShell {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+  max-height: inherit;
+  overflow: hidden;
+}
+
+.dialogShell::before {
+  content: "";
+  position: absolute;
+  inset: var(--frame);
+  border: 1px solid var(--rule);
+  pointer-events: none;
+}
+
+/* Keep the painted branch outside the scrolling text and form controls. */
+.dialog:not([data-view="form"]) .dialogShell::after {
+  content: "";
+  position: absolute;
+  top: 4px;
+  left: -8%;
+  width: 30%;
+  aspect-ratio: 2 / 3;
+  background: url("/love/spring-blossom.webp") center / contain no-repeat;
+  transform: rotate(-12deg);
+  -webkit-mask-image: linear-gradient(138deg, black 40%, transparent 68%);
+  mask-image: linear-gradient(138deg, black 40%, transparent 68%);
+  pointer-events: none;
+}
+
+.dialogHeader {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  padding: 45px 16px 0;
+}
+
+.eyebrow { composes: eyebrow from "./stationery.module.css"; }
+.dialogHeader .eyebrow { gap: 11px; font-size: 12px; }
+.dialogHeader .eyebrow::before, .dialogHeader .eyebrow::after { width: 21px; }
+.dialogTitle { margin: 0; font: 400 clamp(18px, 5.5vw, 23px)/1.6 var(--love-serif); letter-spacing: .005em; }
 .dialogTitle:focus, .receipt h3:focus { outline: none; }
-.closeButton { display: grid; flex: 0 0 44px; place-items: center; width: 44px; height: 44px; margin-top: -9px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: #727c65; font: 27px/1 Arial, sans-serif; cursor: pointer; touch-action: manipulation; }
-.dialogBody { flex: 1 1 auto; min-height: 0; padding: 0 24px; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
-.dialogFooter { display: grid; flex: 0 0 auto; grid-template-columns: 1fr 90px; padding-bottom: env(safe-area-inset-bottom, 0px); border-top: 1px solid #e6e3d9; background: #f3f0e9; }
-.dialogFooter button { min-height: 52px; padding: 12px; border: 0; background: transparent; color: #6a7260; font: inherit; font-size: 12px; cursor: pointer; touch-action: manipulation; }
-.dialogFooter button + button { border-left: 1px solid #e1ded3; color: #46513c; }
-.welcome { padding: 22px 0 14px; text-align: center; }
-.welcomeFlower { display: block; color: #a9b397; font: 34px/1.2 Georgia, serif; }
-.welcomeNames { margin: 12px 0; font-family: var(--love-serif); font-size: 20px; }
-.welcomeNames span { margin-inline: 8px; color: #929c84; font: italic 21px Georgia, serif; }
-.welcomeDate { margin: 0; color: #818575; font-size: 11px; line-height: 1.9; word-break: keep-all; }
-.welcomeMessage { margin: 23px 0; color: #6b7461; font-family: var(--love-serif); font-size: 14px; line-height: 2.1; word-break: keep-all; }
-.laterNote { margin: 13px 0 0; color: #8c9083; font-size: 10px; line-height: 1.8; word-break: keep-all; }
-.form { padding: 26px 0 24px; text-align: left; }
-.formFields { min-width: 0; margin: 0; padding: 0; border: 0; }
-.label, .choiceGroup legend { display: block; width: 100%; margin: 0 0 10px; padding: 0; color: #535e4c; font-size: 12px; line-height: 1.7; }
-.label:not(:first-child) { margin-top: 26px; }
-.note { padding-left: 5px; color: #848879; font-size: 10px; }
-.textInput { display: block; width: 100%; min-width: 0; min-height: 48px; box-sizing: border-box; padding: 11px 13px; border: 1px solid #d8d9cc; border-radius: 0; background: #fffdf8; color: #343e33; font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; user-select: text; -webkit-user-select: text; }
-.textInput::placeholder { color: #969b8c; font-size: 13px; }
-.choiceGroup { min-width: 0; margin: 26px 0 0; padding: 0; border: 0; }
+
+.closeButton {
+  position: absolute;
+  top: calc(var(--frame) + 1px);
+  right: calc(var(--frame) + 1px);
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--accent);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.dialogBody {
+  position: relative;
+  z-index: 1;
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: 0 var(--gutter);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+.dialogFooter {
+  display: grid;
+  flex: none;
+  grid-template-columns: 1.6fr 1fr;
+  margin: 0 calc(var(--frame) + 1px) calc(var(--frame) + 1px);
+  border-top: 1px solid var(--line);
+}
+
+.dialogFooter button {
+  min-height: 52px;
+  padding: 12px 6px;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: 12px;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.dialogFooter button + button { border-left: 1px solid var(--line); color: var(--accent); }
+.welcome { padding: 28px 0 25px; }
+.welcomeNames { display: flex; align-items: center; justify-content: center; gap: 13px; font: 26px/1.45 var(--love-serif); letter-spacing: .065em; }
+.welcomeNames span { color: var(--gold); font: italic 38px/1 var(--display); }
+.welcomeDate { margin: 13px 0 0; color: var(--muted); font-size: 12px; line-height: 1.9; letter-spacing: .01em; }
+.welcomeMessage { margin: 0 0 26px; font: clamp(13px, 3.55vw, 14px)/2.05 var(--love-serif); letter-spacing: -.015em; }
+.welcomeMessage::before { content: ""; display: block; width: 28px; height: 1px; margin: 24px auto; background: var(--rule); }
+.laterNote { margin: 13px 0 0; color: var(--muted); font-size: 11px; line-height: 1.8; text-wrap: balance; }
+
+.dialog[data-view="form"] .dialogHeader { padding-block: 23px 14px; }
+.dialog[data-view="form"] .eyebrow { margin-bottom: 7px; }
+.dialog[data-view="form"] .dialogBody { border-top: 1px solid var(--line); margin-inline: calc(var(--frame) + 1px); padding-inline: calc(var(--gutter) - var(--frame) - 1px); }
+
+.form { padding: 22px 0 24px; text-align: left; }
+.formFields, .choiceGroup { min-width: 0; margin: 0; padding: 0; border: 0; }
+.label, .choiceGroup legend { display: block; width: 100%; margin: 0 0 9px; padding: 0; font-size: 13px; line-height: 1.7; }
+.label:not(:first-child), .choiceGroup { margin-top: 22px; }
+.note { padding-left: 5px; color: var(--muted); font-size: 11px; }
+
+.textInput {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  padding: 11px 13px;
+  border: 1px solid var(--line);
+  border-radius: 0;
+  background: #fffefa;
+  color: var(--ink);
+  font-size: 16px;
+  line-height: 1.6;
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+.textInput::placeholder { color: var(--muted); font-size: 13px; }
 .twoChoices, .threeChoices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
 .threeChoices { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .choice { position: relative; display: block; cursor: pointer; }
 .choice input { position: absolute; width: 1px; height: 1px; margin: 0; padding: 0; opacity: 0; }
-.choice span { display: flex; align-items: center; justify-content: center; box-sizing: border-box; min-height: 48px; padding: 9px 5px; border: 1px solid #d8d9cc; background: transparent; color: #747c69; font-size: 11px; line-height: 1.7; text-align: center; word-break: keep-all; }
-.choice input:checked + span { border-color: #788468; background: #e4e7dc; color: #424f37; }
-.choice input:focus-visible + span { outline: 2px solid #788468; outline-offset: 3px; }
+
+.choice span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  min-height: 48px;
+  padding: 7px 5px;
+  border: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.55;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.choice input:checked + span { border-color: var(--accent); background: var(--sage); color: var(--ink); font-weight: 600; }
 .countField { position: relative; width: 116px; }
 .countField .textInput { padding-right: 32px; }
-.countField > span { position: absolute; top: 50%; right: 16px; color: #747c69; font-size: 12px; transform: translateY(-50%); pointer-events: none; }
-.consent { display: flex; align-items: flex-start; gap: 10px; margin: 27px 0 22px; color: #73786b; font-size: 11px; line-height: 1.9; cursor: pointer; word-break: keep-all; }
-.consent input { flex: 0 0 18px; width: 18px; height: 18px; margin: 2px 0 0; accent-color: #6f7c60; }
-.submitButton { display: flex; justify-content: center; align-items: center; gap: 15px; box-sizing: border-box; width: 100%; min-height: 50px; padding: 13px 16px; border: 1px solid #667357; border-radius: 0; background: #667357; color: #fffdf8; font: inherit; font-size: 12px; line-height: 1.7; cursor: pointer; touch-action: manipulation; }
-.submitButton:disabled { opacity: 0.6; cursor: wait; }
-.formFields:disabled { opacity: 0.7; }
-.error { margin: 12px 0 20px; color: #9c594d; font-size: 12px; line-height: 1.9; }
-.section :where(input, button, summary):focus-visible { outline: 2px solid #788468; outline-offset: 3px; }
-.receipt { padding: 35px 10px 32px; text-align: center; }
-.receiptMark { display: grid; place-items: center; width: 33px; height: 33px; margin: 0 auto 20px; border: 1px solid #cbd2be; border-radius: 50%; color: #728261; font: 17px/1 Arial, sans-serif; }
-.receipt h3 { margin: 0; font-size: 14px; font-weight: 400; line-height: 1.9; overflow-wrap: anywhere; }
-.receipt p { margin: 14px 0 24px; color: #73786b; font-size: 12px; line-height: 2; }
-.receipt small { color: #848879; font-size: 10px; line-height: 1.9; }
-@media (hover: hover) { .submitButton:hover:not(:disabled) { background: #556448; } .choice:hover span { border-color: #aab49a; } }
-@media (max-width: 360px) { .section { padding-inline: 24px; } .title { font-size: 21px; } .dialogHeader { padding-left: 18px; } .dialogTitle { font-size: 19px; } .dialogBody { padding-inline: 18px; } .welcomeMessage { font-size: 13px; } .threeChoices { gap: 5px; } .choice span { font-size: 10px; padding-inline: 4px; } }
+.countField > span { position: absolute; top: 50%; right: 16px; color: var(--muted); font-size: 12px; transform: translateY(-50%); pointer-events: none; }
+.consent { display: flex; align-items: flex-start; gap: 10px; margin: 24px 0 22px; color: var(--muted); font-size: 12px; line-height: 1.8; cursor: pointer; }
+.consent input { flex: 0 0 18px; width: 18px; height: 18px; margin: 2px 0 0; accent-color: var(--accent); }
+
+.submitButton {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+  width: 100%;
+  min-height: 52px;
+  padding: 13px 16px;
+  border: 1px solid var(--accent);
+  border-radius: 0;
+  background: var(--accent);
+  color: var(--paper);
+  font-size: 13px;
+  line-height: 1.7;
+  letter-spacing: .025em;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.submitButton span { font-size: 16px; line-height: 1; }
+.submitButton:disabled { opacity: .6; cursor: wait; }
+.formFields:disabled { opacity: .7; }
+.error { margin: 12px 0 20px; color: #93493a; font-size: 12px; line-height: 1.9; }
+.section :where(input, button):focus-visible, .choice input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 3px; }
+.dialogFooter button:focus-visible, .closeButton:focus-visible { outline-offset: -4px; }
+
+.receipt { padding: 30px 0 32px; }
+.receiptMark { display: grid; place-items: center; width: 38px; height: 38px; margin: 0 auto 20px; border: 1px solid var(--rule); border-radius: 50%; color: var(--accent); font: 17px/1 Arial, sans-serif; }
+.receipt h3 { margin: 0; font: 400 16px/1.9 var(--love-serif); overflow-wrap: anywhere; }
+.receipt p { margin: 14px 0 24px; color: var(--muted); font-size: 13px; line-height: 2; }
+.receipt small { color: var(--muted); font-size: 11px; line-height: 1.9; }
+
+@media (hover: hover) {
+  .submitButton:hover:not(:disabled) { background: var(--ink); }
+  .choice:hover span { border-color: var(--accent); }
+  .dialogFooter button:hover, .closeButton:hover { color: var(--ink); background: var(--sage); }
+}
+
+@media (max-width: 360px) {
+  .section { padding-inline: 24px; }
+  .dialog { --frame: 7px; --gutter: 20px; width: calc(100% - 24px); }
+  .dialogHeader .eyebrow { font-size: 11px; gap: 8px; }
+  .dialogHeader .eyebrow::before, .dialogHeader .eyebrow::after { width: 14px; }
+  .welcomeNames { font-size: 23px; }
+  .welcomeMessage { font-size: 12.5px; }
+  .threeChoices { gap: 5px; }
+  .choice span { font-size: 11px; padding-inline: 4px; }
+}
+
+@media (max-height: 630px) {
+  .dialogHeader { padding-top: 32px; }
+  .eyebrow { margin-bottom: 9px; }
+  .welcome { padding-block: 18px; }
+  .welcomeMessage::before { margin-block: 14px; }
+  .welcomeMessage { margin-bottom: 18px; }
+  .welcomeDate, .laterNote { margin-top: 8px; }
+}
+
+@media (max-height: 460px) {
+  .dialog { --frame: 6px; max-height: calc(100dvh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom)); }
+  .dialog .dialogHeader, .dialog[data-view="form"] .dialogHeader { padding: 17px 52px 12px; }
+  .dialogTitle { font-size: 17px; }
+  .dialogHeader .eyebrow, .dialog:not([data-view="form"]) .dialogShell::after { display: none; }
+  .form, .receipt { padding-block: 15px; }
+}

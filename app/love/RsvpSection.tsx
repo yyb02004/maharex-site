@@ -205,25 +205,33 @@ export default function RsvpSection({ apiBaseUrl, onReady }: Props) {
 
   if (!enabled) return null;
 
+  const view = receipt ? "receipt" : showForm ? "form" : "welcome";
+
   return <section id="rsvp" className={styles.section} aria-labelledby={`${id}-title`}>
-    <p className={styles.eyebrow} data-reveal>A SEAT FOR YOU</p>
-    <h2 id={`${id}-title`} className={styles.title} data-reveal>함께할 봄날을 알려주세요</h2>
+    <header className={styles.heading} data-reveal>
+      <p>A SEAT FOR YOU</p>
+      <h2 id={`${id}-title`}>함께할 봄날을 알려주세요</h2>
+    </header>
     <p className={styles.intro} data-reveal>반가운 얼굴들을 떠올리며<br />한 자리, 한 자리 정성껏 준비하고 있어요.<br />함께하실 수 있는지 살짝 알려 주세요.</p>
     <button className={styles.submitButton} type="button" aria-haspopup="dialog" onClick={(event) => openForm(event.currentTarget)}>참석 여부 전하기 <span aria-hidden="true">↗</span></button>
-    <dialog ref={dialogRef} className={styles.dialog} aria-labelledby={`${id}-popup-title`} onClose={() => { if (!dialogRef.current?.open) setIsOpen(false); }}>
+    <dialog ref={dialogRef} className={styles.dialog} data-view={view} aria-labelledby={`${id}-popup-title`} onClose={() => { if (!dialogRef.current?.open) setIsOpen(false); }}>
       <div className={styles.dialogShell}>
         <div className={styles.dialogHeader}>
-          <div><p className={styles.eyebrow}>A SEAT FOR YOU</p><h2 id={`${id}-popup-title`} className={styles.dialogTitle} ref={headingRef} tabIndex={-1}>우리의 봄날에 함께해 주세요</h2></div>
-          <button className={styles.closeButton} type="button" aria-label="참석 여부 팝업 닫기" onClick={() => closePopup()}><span aria-hidden="true">×</span></button>
+          <p className={styles.eyebrow}>A SEAT FOR YOU</p>
+          <h2 id={`${id}-popup-title`} className={styles.dialogTitle} ref={headingRef} tabIndex={-1}>우리의 봄날에 함께해 주세요</h2>
+          <button className={styles.closeButton} type="button" aria-label="참석 여부 팝업 닫기" onClick={() => closePopup()}>
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="1.3">
+              <path d="m2 2 14 14M16 2 2 16" />
+            </svg>
+          </button>
         </div>
-        <div className={styles.dialogBody}>
+        <div className={styles.dialogBody} key={view}>
       {receipt ? <div className={styles.receipt} role="status" aria-live="polite">
         <span className={styles.receiptMark} aria-hidden="true">✓</span>
         <h3 ref={receiptRef} tabIndex={-1}>{receipt.name}님, 소식 전해 주셔서 고맙습니다.</h3>
         <p>{receipt.attendance === "yes" ? <>봄날의 약속에서<br />반가운 얼굴로 만나요.</> : <>어디에 계시든, 보내주신 마음과 함께<br />저희의 봄을 맞이할게요.</>}</p>
         <small>참석 정보가 신랑·신부에게 비공개로 저장되었습니다.{suppressionSaved ? <><br />이 창은 7일 동안 자동으로 열리지 않아요.</> : null}</small>
       </div> : !showForm ? <div className={styles.welcome}>
-        <span className={styles.welcomeFlower} aria-hidden="true">❀</span>
         <p className={styles.welcomeNames}>상혁 <span>&amp;</span> 은정</p>
         <p className={styles.welcomeDate}>2027년 3월 6일 토요일 · 오전 11시<br />기흥 ICT밸리 컨벤션 · B1 그랑데홀</p>
         <p className={styles.welcomeMessage}>소중한 분들을 기다리며<br />한 자리, 한 자리 마음을 담아 준비하고 있어요.<br />함께하실 수 있는지 살짝 알려 주실래요?</p>

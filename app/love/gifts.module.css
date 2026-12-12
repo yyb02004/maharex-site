@@ -1,6 +1,6 @@
 .section {
   background: transparent;
-  color: #222a26;
+  color: var(--ink);
   text-align: left;
 }
 
@@ -14,22 +14,11 @@
 }
 
 .eyebrow {
-  text-align: center;
-  margin: 0 0 16px;
-  color: #5e6c59;
-  font: 10px/1.6 Arial, sans-serif;
-  letter-spacing: 0.2em;
+  composes: eyebrow from "./stationery.module.css";
 }
 
 .heading {
-  text-align: center;
-  margin: 0;
-  color: #222a26;
-  font-family: var(--love-serif, "Noto Serif KR"), "AppleMyungjo", Batang, serif;
-  font-size: 26px;
-  font-weight: 400;
-  line-height: 1.6;
-  letter-spacing: 0.025em;
+  composes: title from "./stationery.module.css";
 }
 
 .description {
@@ -37,14 +26,14 @@
   margin: 20px 0 34px;
   color: #60695e;
   font-family: var(--love-serif);
-  font-size: 14px;
+  font-size: 15px;
   line-height: 2.1;
   letter-spacing: 0.005em;
 }
 
 .accordion {
-  border-top: 1px solid #dfdfd7;
-  border-bottom: 1px solid #dfdfd7;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
   background: transparent;
 }
 
@@ -75,7 +64,7 @@
 
 .chevron {
   flex-shrink: 0;
-  color: #5e6c59;
+  color: var(--accent);
   transition: transform 180ms ease;
 }
 
@@ -158,7 +147,7 @@
 }
 
 .contactActions a:focus-visible {
-  outline: 2px solid #5e6c59;
+  outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
 
@@ -179,7 +168,7 @@
 }
 
 .personName {
-  color: #222a26;
+  color: var(--ink);
   font-size: 14px;
   font-weight: 400;
   line-height: 1.6;
@@ -233,7 +222,7 @@
   border: 0;
   border-radius: 0;
   background: transparent;
-  color: #222a26;
+  color: var(--ink);
   font-family: Arial, sans-serif;
   font-size: 16px;
   font-variant-numeric: tabular-nums;
@@ -247,7 +236,7 @@
   min-width: 54px;
   min-height: 44px;
   padding: 9px 12px;
-  border: 1px solid #dfdfd7;
+  border: 1px solid var(--line);
   border-radius: 0;
   background: transparent;
   color: #465441;
@@ -261,7 +250,7 @@
 .summary:focus-visible,
 .copyButton:focus-visible,
 .accountNumber:focus-visible {
-  outline: 2px solid #5e6c59;
+  outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
 
@@ -273,7 +262,7 @@
   width: max-content;
   max-width: min(420px, calc(100% - 36px));
   padding: 14px 20px;
-  background: #222a26;
+  background: var(--ink);
   color: #fdfcf9;
   font-size: 12px;
   line-height: 1.8;
@@ -288,7 +277,7 @@
 
 @media (hover: hover) {
   .summary:hover {
-    color: #222a26;
+    color: var(--ink);
   }
 
   .copyButton:hover {
